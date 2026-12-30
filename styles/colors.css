@@ -1,0 +1,26 @@
+/*
+  Every colour on the site lives in this file.
+  Change a value here and it changes everywhere.
+  No other file may contain a colour value.
+*/
+
+:root {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --color-background: #14100D;   /* the page */
+  --color-panel: #241A14;        /* cards, browser frames, phone frames */
+  --color-panel-hover: #30231B;  /* a card or button under the mouse */
+
+  /* Text */
+  --color-text: #F7F0E6;         /* headings and main text */
+  --color-text-soft: #B9A797;    /* supporting text */
+
+  /* Amber: main button, links, focus ring. Use it sparingly. */
+  --color-accent: #FFB938;
+  --color-accent-hover: #FFCB69;
+  --color-on-accent: #14100D;    /* text on top of amber */
+
+  /* Dark layer over the hero video, so the name stays readable */
+  --color-video-overlay: rgb(20 16 13 / 0.72);
+}
