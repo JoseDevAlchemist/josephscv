@@ -4,14 +4,14 @@ The AI keeps this file up to date. Read it at the start of every session. After 
 
 ## Now
 
-- Current step: 2
-- Next action: build the home page using `frontend-design`, then `remove-ai-slop`
-- Waiting for Joseph: nothing
+- Current step: 3
+- Next action: wait for Joseph to open the home page on laptop and phone
+- Waiting for Joseph: approve the home page and say what to change
 
 ## Steps
 
 - [x] 1. Set up the project
-- [ ] 2. Build the home page
+- [x] 2. Build the home page
 - [ ] 3. Joseph approves the home page on laptop and phone
 - [ ] 4. Build the five project pages
 - [ ] 5. Clean up: slop, text, accessibility, speed
@@ -45,8 +45,11 @@ Text or design ideas that need a yes before they go in.
 
 Anything broken, what was tried, and whether it is fixed.
 
+- Reading image files during render caused a Next.js prerender error with Cache Components. Fixed by generating `lib/media-manifest.json` in `npm run media` and reading the manifest instead.
+
 ## Log
 
 Newest first. Format: date, step, what changed, what was checked.
 
+- 2026-12-30: Step 2. Built all seven home sections, hero video with pause button and reduced-motion fallback, missing-media frames, `frontend-design` type and spacing. Ran `remove-ai-slop`: no eyebrow labels, lines, borders, gradients, pills, arrows or invented text; checked home at 390px and 1440px, plus reduced motion, pause button and plain-hero fallback. Lint and TypeScript clean.
 - 2026-12-30: Step 1. Unpacked the starter kit, set up plain CSS with `styles/colors.css`, `lib/projects.ts`, `npm run media`, favicon and gitignore. Checked blank page at 390px and 1440px: `#14100D` background, Spotlight favicon, no errors.
