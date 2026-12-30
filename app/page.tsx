@@ -14,13 +14,16 @@ import {
 } from "@/lib/projects";
 
 export default function Home() {
-  const [first, ...rest] = projects;
+  const visibleProjects = projects.filter((project) =>
+    mediaExists(project.image),
+  );
+  const [first, ...rest] = visibleProjects;
   const hasPortrait = mediaExists("joseph.jpg");
   const portraitSize = hasPortrait ? mediaDimensions("joseph.jpg") : null;
 
   return (
     <>
-      <Header />
+      <Header onHome />
       <main>
         <Hero hasMedia={mediaExists("hero-keyboard.mp4") && mediaExists("hero-poster.jpg")} />
 

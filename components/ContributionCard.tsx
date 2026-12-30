@@ -1,9 +1,10 @@
+import Link from "next/link";
 import type { Contribution } from "@/lib/projects";
 import { MediaFrame } from "./MediaFrame";
 
 export function ContributionCard({ contribution }: { contribution: Contribution }) {
   return (
-    <a
+    <Link
       className="card contribution-card"
       href={contribution.url}
       target="_blank"
@@ -11,13 +12,13 @@ export function ContributionCard({ contribution }: { contribution: Contribution 
     >
       <MediaFrame
         file={contribution.image}
-        name={contribution.name}
         alt={contribution.imageAlt}
-        variant="card"
+        variant="contain"
       />
       <div className="card-body">
         <h3>{contribution.name}</h3>
+        <span className="sr-only"> (opens in a new tab)</span>
       </div>
-    </a>
+    </Link>
   );
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export function Header() {
+export function Header({ onHome = false }: { onHome?: boolean }) {
   return (
     <header className="site-header">
       <div className="container header-inner">
@@ -10,13 +10,13 @@ export function Header() {
         <nav aria-label="Main">
           <ul className="header-nav">
             <li>
-              <a href="#work">Work</a>
+              <a href={onHome ? "#work" : "/#work"}>Work</a>
             </li>
             <li>
-              <a href="#about">About</a>
+              <a href={onHome ? "#about" : "/#about"}>About</a>
             </li>
             <li>
-              <a href="#contact">Contact</a>
+              <a href={onHome ? "#contact" : "/#contact"}>Contact</a>
             </li>
           </ul>
         </nav>

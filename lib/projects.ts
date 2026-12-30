@@ -10,6 +10,7 @@ export type Project = {
   recording?: string;
   phoneFrame?: boolean;
   liveUrl?: string;
+  hasProjectPage: boolean;
   contact?: {
     clientName: string;
     lines: string[];
@@ -28,6 +29,7 @@ export const projects: Project[] = [
     imageWidth: 1900,
     imageHeight: 4468,
     liveUrl: "https://vital-based.vercel.app",
+    hasProjectPage: false,
     contact: {
       clientName: "Vital Based Homecare",
       lines: ["0712 780 902", "0702 613 253", "vital2HBC@gmail.com"],
@@ -44,6 +46,7 @@ export const projects: Project[] = [
     imageWidth: 1900,
     imageHeight: 3040,
     liveUrl: "https://www.pedigreeleather.co.ke",
+    hasProjectPage: false,
     contact: {
       clientName: "Pedigree Leather",
       lines: [
@@ -64,6 +67,7 @@ export const projects: Project[] = [
     imageWidth: 1900,
     imageHeight: 4685,
     recording: "pedigree-pos.mp4",
+    hasProjectPage: true,
     contact: {
       clientName: "Pedigree Leather",
       lines: [
@@ -85,6 +89,7 @@ export const projects: Project[] = [
     imageHeight: 844,
     recording: "tujijue.mp4",
     phoneFrame: true,
+    hasProjectPage: true,
   },
   {
     slug: "transfer",
@@ -97,6 +102,7 @@ export const projects: Project[] = [
     imageWidth: 1280,
     imageHeight: 800,
     recording: "transfer.mp4",
+    hasProjectPage: true,
   },
 ];
 
@@ -116,7 +122,7 @@ export const contributions: Contribution[] = [
     imageAlt: "Norah-Keushi Guest House website",
     imageWidth: 1190,
     imageHeight: 583,
-    url: "https://guesthouse.5thgenerationoutsourcing.com/",
+    url: "https://guesthouse.5thgenerationoutsourcing.com",
   },
   {
     name: "Blue Water Laundromat & Drycleaners",
@@ -124,7 +130,7 @@ export const contributions: Contribution[] = [
     imageAlt: "Blue Water Laundromat & Drycleaners website",
     imageWidth: 1706,
     imageHeight: 1066,
-    url: "https://laundromat.5thgenerationoutsourcing.com/",
+    url: "https://laundromat.5thgenerationoutsourcing.com",
   },
   {
     name: "NK Homecare",
@@ -132,7 +138,7 @@ export const contributions: Contribution[] = [
     imageAlt: "NK Homecare website",
     imageWidth: 1574,
     imageHeight: 754,
-    url: "https://homecare.5thgenerationoutsourcing.com/",
+    url: "https://homecare.5thgenerationoutsourcing.com",
   },
   {
     name: "KPCC Campaign Manager",
@@ -140,7 +146,7 @@ export const contributions: Contribution[] = [
     imageAlt: "KPCC Campaign Manager website",
     imageWidth: 1633,
     imageHeight: 900,
-    url: "https://campaign-manager.5thgenerationoutsourcing.com/",
+    url: "https://campaign-manager.5thgenerationoutsourcing.com",
   },
 ];
 
@@ -168,6 +174,7 @@ export function getProject(slug: string): Project | undefined {
 }
 
 export function getNextProject(slug: string): Project {
-  const index = projects.findIndex((project) => project.slug === slug);
-  return projects[(index + 1) % projects.length];
+  const pages = projects.filter((project) => project.hasProjectPage);
+  const index = pages.findIndex((project) => project.slug === slug);
+  return pages[(index + 1) % pages.length];
 }

@@ -20,6 +20,7 @@ If two instructions disagree, Joseph's latest message wins, then this file, then
 4. **Colours live only in `styles/colors.css`,** as CSS variables. Everything else uses `var(--color-...)`. If you need a new colour, add a named variable there.
 5. **No private data.** Never show real customers, orders, phone folders or passwords. Client contact details in this file are fine, because they are already on the clients' own websites.
 6. **Original work.** kendesigners.com inspired the way projects are displayed. Do not copy its code, wording, logo or images.
+7. **Card feedback.** The whole card is one link, with a clear hover and keyboard focus style. Tell screen readers when a link opens in a new tab.
 
 ## Skills
 
@@ -43,7 +44,7 @@ Next.js (App Router) with TypeScript and plain CSS. No Tailwind, no component li
 A dark, warm page where the projects bring the colour. Amber is the one spotlight, so use it for the main button, links and focus ring, and almost nowhere else.
 
 - **Type:** large, confident headings and plain body text. Pick one or two typefaces that suit the work and load them with `next/font`. Avoid Inter, Roboto and Poppins.
-- **Alignment:** left, with generous space between sections.
+- **Alignment:** left, with generous space between sections and about a third less on phones.
 - **Browser frame:** website screenshots and the POS sit in a simple frame built from `--color-panel`, with rounded corners. Tujijue sits in a phone frame.
 - **Cards:** the whole card is one link. Show the top of the screenshot, cropped to the same shape on every card. Name and text go under the picture.
 - **Phones:** one card per row, full width. Nothing scrolls sideways.
@@ -71,12 +72,12 @@ Joseph's name is the `h1`. Buttons: **See my work** (goes to the projects) and *
 
 Heading: **Work**
 
-Five cards in this order. Make the first card the full width and place the other four in two columns.
+Five cards in this order. Make the first card the full width and place the other four in two columns. Tujijue and Transfer stay hidden until their pictures are in `stockfiles/`; never show empty boxes.
 
-| Project | Card text | Picture | Page |
+| Project | Card text | Picture | Whole card opens |
 |---|---|---|---|
-| Vital Based Homecare | A clear, calm website for a home healthcare provider. | `vital-based.png` | `/work/vital-based-homecare` |
-| Pedigree Leather | An online store for a leather shop at Rosslyn Luxury Mall. | `pedigree-leather.png` | `/work/pedigree-leather` |
+| Vital Based Homecare | A clear, calm website for a home healthcare provider. | `vital-based.png` | https://vital-based.vercel.app (new tab) |
+| Pedigree Leather | An online store for a leather shop at Rosslyn Luxury Mall. | `pedigree-leather.png` | https://www.pedigreeleather.co.ke (new tab) |
 | Pedigree POS | The till behind the shop. | `pedigree-pos.png` | `/work/pedigree-pos` |
 | Tujijue | A voter education app for Kenyans, still in progress. | `tujijue.png` | `/work/tujijue` |
 | Transfer | Sends files both ways between a Linux laptop and an Android phone. | `transfer.png` | `/work/transfer` |
@@ -85,14 +86,14 @@ Five cards in this order. Make the first card the full width and place the other
 
 Heading: **Projects I've contributed to**
 
-Four smaller cards, two per row on a laptop. Show the picture and the name only, with **no description**. Each opens the live site in a new tab.
+Four smaller cards, two per row on a laptop. Show the picture and the name only, with **no description**. Each whole card opens the live site in a new tab. Show the full width of each picture, aligned to the top, so the guest house and NK Homecare pictures are not cut off on the left on phones.
 
 | Name | Picture | Link |
 |---|---|---|
-| Norah-Keushi Guest House | `guest-house.png` | https://guesthouse.5thgenerationoutsourcing.com/ |
-| Blue Water Laundromat & Drycleaners | `laundromat.png` | https://laundromat.5thgenerationoutsourcing.com/ |
-| NK Homecare | `nk-homecare.png` | https://homecare.5thgenerationoutsourcing.com/ |
-| KPCC Campaign Manager | `kpcc.png` | https://campaign-manager.5thgenerationoutsourcing.com/ |
+| Norah-Keushi Guest House | `guest-house.png` | https://guesthouse.5thgenerationoutsourcing.com |
+| Blue Water Laundromat & Drycleaners | `laundromat.png` | https://laundromat.5thgenerationoutsourcing.com |
+| NK Homecare | `nk-homecare.png` | https://homecare.5thgenerationoutsourcing.com |
+| KPCC Campaign Manager | `kpcc.png` | https://campaign-manager.5thgenerationoutsourcing.com |
 
 ### 5. About
 
@@ -127,27 +128,13 @@ The Spotlight logo (`spotlight-logo-cream.svg`) and "josethedev". Nothing else.
 
 ## Project pages
 
-All five use one shared layout:
+Three pages use one shared layout: Pedigree POS, Tujijue and Transfer. Do not build pages for Vital Based Homecare or Pedigree Leather; their cards open their live sites.
 
 1. Project name as the `h1`, then the text below
 2. **Visit the live site** button, only where a link is given
 3. The recording if there is one, otherwise the full screenshot in its frame
 4. Client contact details, only where given, under the heading **Contact [client name]**
 5. A link to the next project, then the same contact section as the home page
-
-### Vital Based Homecare
-
-> A clear, calm website for a home healthcare provider. Families can see the services, read common questions, and call or WhatsApp the team.
-
-- Live site: https://vital-based.vercel.app
-- Contact: 0712 780 902, 0702 613 253, vital2HBC@gmail.com
-
-### Pedigree Leather
-
-> An online store for a leather shop at Rosslyn Luxury Mall. Customers browse bags, shoes and belts, choose a colour and order online.
-
-- Live site: https://www.pedigreeleather.co.ke
-- Contact: +254 791 004 004, hello@pedigreeleather.co.ke, Shop RLM 48, Annex 2, Rosslyn Luxury Mall
 
 ### Pedigree POS
 
@@ -181,7 +168,7 @@ Everything is in `stockfiles/`. Keep the originals there. Copy what the site use
 
 Some files arrive later. `progress.md` lists them. Check for each file when the site builds:
 
-- **Missing picture:** show the empty frame with the project name inside it, in `--color-text-soft`.
+- **Missing picture:** hide the Tujijue and Transfer cards until `tujijue.png` or `transfer.png` is in `stockfiles/`. Never show empty boxes. On project pages, show no media if both the recording and the picture are missing.
 - **Missing recording:** show the screenshot instead.
 - **Missing photo of Joseph:** let the About text take the full width.
 
@@ -218,9 +205,9 @@ Done when: every link works, nothing scrolls sideways at 390px, and the hero tex
 
 Make the changes. When Joseph is happy, tick step 3 and carry on.
 
-### Step 4. Build the five project pages
+### Step 4. Build the three project pages
 
-Build the shared layout once, then fill all five from `lib/projects.ts`. Run `remove-ai-slop` on each page.
+Build the shared layout once, then fill Pedigree POS, Tujijue and Transfer from `lib/projects.ts`. Run `remove-ai-slop` on each page.
 
 ### Step 5. Clean up
 

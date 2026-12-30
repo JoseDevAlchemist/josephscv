@@ -54,6 +54,17 @@ a {
   outline-offset: 4px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .container {
   width: 100%;
   max-width: 1240px;
@@ -238,13 +249,24 @@ a {
   background: var(--color-panel-hover);
 }
 
+.card:hover h3,
+.card:focus-visible h3 {
+  color: var(--color-accent);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
 .frame {
   position: relative;
   background: var(--color-panel);
   overflow: hidden;
 }
 
-.frame-card {
+.frame-card,
+.frame-contain {
   aspect-ratio: 16 / 10;
 }
 
@@ -256,6 +278,14 @@ a {
   object-position: top;
 }
 
+.frame-image-contain {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top;
+}
+
 .frame-phone {
   width: min(60%, 230px);
   aspect-ratio: 9 / 16;
@@ -264,15 +294,9 @@ a {
   background: var(--color-background);
 }
 
-.frame-empty {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  padding: 1.5rem;
-  color: var(--color-text-soft);
-  font-size: 1.125rem;
-  text-align: center;
+.frame-phone .frame-image-crop {
+  object-fit: cover;
+  object-position: top;
 }
 
 .frame-full {
@@ -285,10 +309,6 @@ a {
   width: 100%;
   height: auto;
   border-radius: 0.5rem;
-}
-
-.frame-full .frame-empty {
-  aspect-ratio: 16 / 10;
 }
 
 .card-body {
@@ -340,6 +360,45 @@ a {
   color: var(--color-text-soft);
 }
 
+.project-intro {
+  padding-bottom: 0;
+}
+
+.project-intro h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.project-intro p {
+  margin-top: 1.25rem;
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  line-height: 1.6;
+  max-width: 60ch;
+}
+
+.project-intro .button-row {
+  margin-top: 2rem;
+}
+
+.project-media {
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.project-media .frame-phone {
+  width: min(100%, 320px);
+  margin-inline: 0;
+}
+
+.project-recording video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.frame-phone.project-recording video {
+  border-radius: 1.25rem;
+}
+
 .contact-details {
   margin-top: 2rem;
   color: var(--color-text-soft);
@@ -360,6 +419,10 @@ a {
 }
 
 @media (max-width: 700px) {
+  .section {
+    padding-block: 3rem;
+  }
+
   .card-grid,
   .about-body {
     grid-template-columns: 1fr;

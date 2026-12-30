@@ -13,6 +13,7 @@ export function ContactSection({ id }: { id?: string }) {
             rel="noopener noreferrer"
           >
             WhatsApp
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
           <a
             className="button"
@@ -21,6 +22,7 @@ export function ContactSection({ id }: { id?: string }) {
             rel="noopener noreferrer"
           >
             Telegram
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
           <a className="button" href={`mailto:${contact.email}`}>
             Email

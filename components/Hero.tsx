@@ -82,6 +82,7 @@ export function Hero({ hasMedia }: { hasMedia: boolean }) {
             rel="noopener noreferrer"
           >
             WhatsApp me
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
       </div>
