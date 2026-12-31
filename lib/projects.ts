@@ -1,3 +1,5 @@
+import { mediaExists } from "./media";
+
 export type Project = {
   slug: string;
   name: string;
@@ -173,8 +175,14 @@ export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
 
-export function getNextProject(slug: string): Project {
-  const pages = projects.filter((project) => project.hasProjectPage);
-  const index = pages.findIndex((project) => project.slug === slug);
-  return pages[(index + 1) % pages.length];
+export function getNextProject(slug: string): Project | undefined {
+  const index = projects.findIndex((project) => project.slug === slug);
+  if (index === -1) return undefined;
+  for (let offset = 1; offset < projects.length; offset++) {
+    const candidate = projects[(index + offset) % projects.length];
+    if (candidate.hasProjectPage && mediaExists(candidate.image)) {
+      return candidate;
+    }
+  }
+  return undefined;
 }

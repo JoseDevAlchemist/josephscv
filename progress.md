@@ -5,8 +5,8 @@ The AI keeps this file up to date. Read it at the start of every session. After 
 ## Now
 
 - Current step: 5
-- Next action: wait for Joseph to see the approved home page and three project pages, then clean up
-- Waiting for Joseph: review of the shown pages
+- Next action: Joseph runs the build, commit and push; then finish clean up (guidelines, structured data, Lighthouse)
+- Waiting for Joseph: build and review of SEO changes
 
 ## Steps
 
@@ -39,6 +39,8 @@ Tick each one when the file is in `stockfiles/` and showing on the site.
 | 2026-12-30 | Vital Based Homecare, Pedigree Leather and contributed site cards open live sites in new tab; Pedigree POS, Tujijue, Transfer cards open pages on this site | Joseph's approval |
 | 2026-12-30 | Three project pages only: Pedigree POS, Tujijue, Transfer | Joseph's approval |
 | 2026-12-30 | Hide Tujijue and Transfer cards until their pictures arrive; contribution pictures show full width aligned to top; a third less section space on phones | Joseph's approval |
+| 2026-12-30 | Only edit files; Joseph runs build, commit and push himself | Joseph's instruction |
+| 2026-12-30 | Next-project link skips missing pictures; `[Project] \| Joseph Karuga` titles; shared Open Graph helper with 1200x630 preview; noindex for project pages without a picture | Joseph's approval |
 
 ## Suggestions for Joseph
 
@@ -55,6 +57,7 @@ Anything broken, what was tried, and whether it is fixed.
 
 Newest first. Format: date, step, what changed, what was checked.
 
+- 2026-12-30: Step 5 (SEO). Added `lib/metadata.ts` helper, `metadataBase`, home title, per-page Open Graph and titles with `| Joseph Karuga`, 1200x630 `app/opengraph-image.png`, `app/sitemap.ts`, `app/robots.txt`, noindex until picture exists and next-project link skipping missing pictures. Updated `prompt.md` and `progress.md`. Files edited only; no build, commit or push.
 - 2026-12-30: Steps 3 and 4. Applied Joseph's six changes: external cards opened in new tab, three static project pages, card hover/focus and screen-reader new-tab hints, full-width contribution pictures, hidden Tujijue and Transfer cards, tighter phone spacing. Updated `prompt.md` to match. Ran `remove-ai-slop`: no eyebrow labels, lines, borders, gradients, pills, arrows or invented text; checked home and all three project pages at 390px and 1440px, clicked every link, no console errors. Lint and TypeScript clean.
 - 2026-12-30: Step 2. Built all seven home sections, hero video with pause button and reduced-motion fallback, missing-media frames, `frontend-design` type and spacing. Ran `remove-ai-slop`: no eyebrow labels, lines, borders, gradients, pills, arrows or invented text; checked home at 390px and 1440px, plus reduced motion, pause button and plain-hero fallback. Lint and TypeScript clean.
 - 2026-12-30: Step 1. Unpacked the starter kit, set up plain CSS with `styles/colors.css`, `lib/projects.ts`, `npm run media`, favicon and gitignore. Checked blank page at 390px and 1440px: `#14100D` background, Spotlight favicon, no errors.

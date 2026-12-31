@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectPage } from "@/components/ProjectPage";
+import { projectMetadata } from "@/lib/metadata";
 import { getProject } from "@/lib/projects";
 
 const project = getProject("transfer");
 
-export const metadata: Metadata = project
-  ? { title: `${project.name} — Joseph Karuga`, description: project.pageText }
-  : {};
+export const metadata: Metadata = project ? projectMetadata(project) : {};
 
 export default function Page() {
   if (!project) notFound();

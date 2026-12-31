@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, IBM_Plex_Sans } from "next/font/google";
+import { homeTitle, siteDescription, siteOpenGraph, siteUrl } from "@/lib/metadata";
 import "@/styles/colors.css";
 import "./globals.css";
 
@@ -17,9 +18,11 @@ const body = IBM_Plex_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Joseph Karuga",
-  description:
-    "I build websites and systems that help businesses sell and stay organised.",
+  metadataBase: new URL(siteUrl),
+  title: homeTitle,
+  description: siteDescription,
+  openGraph: siteOpenGraph,
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },

@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://josephscv.vercel.app/sitemap.xml

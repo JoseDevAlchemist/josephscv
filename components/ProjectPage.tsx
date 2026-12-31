@@ -88,16 +88,18 @@ export function ProjectPage({ project }: { project: Project }) {
           </section>
         )}
 
-        <section className="section next-project">
-          <div className="container">
-            <h2>
-              <Link href={`/work/${next.slug}`}>
-                <span className="sr-only">Next project: </span>
-                {next.name}
-              </Link>
-            </h2>
-          </div>
-        </section>
+        {next && (
+          <section className="section next-project">
+            <div className="container">
+              <h2>
+                <Link href={`/work/${next.slug}`}>
+                  <span className="sr-only">Next project: </span>
+                  {next.name}
+                </Link>
+              </h2>
+            </div>
+          </section>
+        )}
 
         <ContactSection />
       </main>

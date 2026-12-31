@@ -7,8 +7,8 @@ You are building a personal portfolio website for Joseph Karuga, a web and mobil
 1. Read `progress.md`, then this whole file. Continue from the step marked in `progress.md`.
 2. Work through the steps in order without asking for permission at each one. Stop only where a step says **Stop**.
 3. If a file is missing, follow "Missing files" below and carry on.
-4. After each step, look at the result in a browser at 390px and 1440px wide, fix what is wrong, and update `progress.md`.
-5. Commit after each step with a short message. Push only at step 7.
+4. After each step, update `progress.md` and list the files you changed.
+5. Only edit the files. Joseph runs the build, commit and push himself.
 
 If two instructions disagree, Joseph's latest message wins, then this file, then the skills.
 
@@ -21,6 +21,7 @@ If two instructions disagree, Joseph's latest message wins, then this file, then
 5. **No private data.** Never show real customers, orders, phone folders or passwords. Client contact details in this file are fine, because they are already on the clients' own websites.
 6. **Original work.** kendesigners.com inspired the way projects are displayed. Do not copy its code, wording, logo or images.
 7. **Card feedback.** The whole card is one link, with a clear hover and keyboard focus style. Tell screen readers when a link opens in a new tab.
+8. **Only edit the files.** Do not run a build, commit or push. Joseph does those himself.
 
 ## Skills
 
@@ -134,7 +135,9 @@ Three pages use one shared layout: Pedigree POS, Tujijue and Transfer. Do not bu
 2. **Visit the live site** button, only where a link is given
 3. The recording if there is one, otherwise the full screenshot in its frame
 4. Client contact details, only where given, under the heading **Contact [client name]**
-5. A link to the next project, then the same contact section as the home page
+5. A link to the next project, skipping any project whose picture is missing; hide the link if no other project is ready. Then the same contact section as the home page.
+
+Titles use `[Project name] | Joseph Karuga`. Each project page sets its own title, description and Open Graph values (`type`, `siteName`, `url`, `images: ["/opengraph-image.png"]`), because a page's Open Graph replaces the one in `app/layout.tsx` instead of adding to it. Keep the shared values in one small helper.
 
 ### Pedigree POS
 
@@ -168,7 +171,7 @@ Everything is in `stockfiles/`. Keep the originals there. Copy what the site use
 
 Some files arrive later. `progress.md` lists them. Check for each file when the site builds:
 
-- **Missing picture:** hide the Tujijue and Transfer cards until `tujijue.png` or `transfer.png` is in `stockfiles/`. Never show empty boxes. On project pages, show no media if both the recording and the picture are missing.
+- **Missing picture:** hide the Tujijue and Transfer cards until `tujijue.png` or `transfer.png` is in `stockfiles/`. Never show empty boxes. On project pages, show no media if both the recording and the picture are missing, leave them out of `sitemap.xml`, skip them in the next-project link, and set `robots: { index: false }` using `mediaExists`. They become indexable by themselves once the picture is added.
 - **Missing recording:** show the screenshot instead.
 - **Missing photo of Joseph:** let the About text take the full width.
 
@@ -212,9 +215,9 @@ Build the shared layout once, then fill Pedigree POS, Tujijue and Transfer from 
 ### Step 5. Clean up
 
 - Run `web-design-guidelines` on every page and component, and fix what it finds.
-- Give each page its own title and description, and a sharing image made from its screenshot. Add `sitemap.xml`, `robots.txt`, and structured data for Joseph as a `Person` using only facts from this file.
-- Run `npm run build`. Fix every error and warning.
-- Run Lighthouse on a phone profile. Aim for 90 or more in every category, and write the real scores in `progress.md`.
+- Home title: "Joseph Karuga | Web and Mobile Developer in Nairobi". Each project page has its own title and description. Set `metadataBase` to `https://josephscv.vercel.app`.
+- Open Graph tags with a 1200x630 preview image (`app/opengraph-image.png`) using Joseph's name, the Spotlight logo and the site colours. Add `sitemap.xml`, `robots.txt`, and structured data for Joseph as a `Person` using only facts from this file.
+- Joseph runs `npm run build`, Lighthouse, commits and pushes himself.
 
 ### Step 6. Joseph reads the text
 
