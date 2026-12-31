@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { contact } from "@/lib/projects";
 
 export function Hero({ hasMedia }: { hasMedia: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     if (!hasMedia) return;
@@ -29,16 +28,6 @@ export function Hero({ hasMedia }: { hasMedia: boolean }) {
     return () => query.removeEventListener("change", onChange);
   }, [hasMedia]);
 
-  function togglePlayback() {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
-  }
-
   return (
     <section
       className={hasMedia ? "hero hero-media" : "hero"}
@@ -60,8 +49,6 @@ export function Hero({ hasMedia }: { hasMedia: boolean }) {
           preload="metadata"
           aria-hidden="true"
           tabIndex={-1}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
         />
       )}
       {hasMedia && <div className="hero-overlay" aria-hidden="true" />}
@@ -86,31 +73,6 @@ export function Hero({ hasMedia }: { hasMedia: boolean }) {
           </a>
         </div>
       </div>
-      {hasMedia && (
-        <button
-          type="button"
-          className="hero-pause"
-          onClick={togglePlayback}
-          aria-label={playing ? "Pause background video" : "Play background video"}
-        >
-          <svg
-            viewBox="0 0 16 16"
-            width="16"
-            height="16"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            {playing ? (
-              <>
-                <rect x="3" y="2" width="3.5" height="12" rx="0.5" />
-                <rect x="9.5" y="2" width="3.5" height="12" rx="0.5" />
-              </>
-            ) : (
-              <path d="M4 2.5v11l9-5.5-9-5.5Z" />
-            )}
-          </svg>
-        </button>
-      )}
     </section>
   );
 }

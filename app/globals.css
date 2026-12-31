@@ -199,28 +199,6 @@ a {
   background: var(--color-accent-hover);
 }
 
-.hero-pause {
-  position: absolute;
-  z-index: 2;
-  right: clamp(1.25rem, 4vw, 3rem);
-  bottom: clamp(1.25rem, 4vw, 2.5rem);
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
-  border-radius: 50%;
-  appearance: none;
-  border: 0;
-  background: var(--color-panel);
-  color: var(--color-text);
-  cursor: pointer;
-}
-
-.hero-pause:hover {
-  background: var(--color-panel-hover);
-}
-
 .work-grid,
 .card-grid {
   display: grid;
@@ -276,6 +254,34 @@ a {
   height: 100%;
   object-fit: cover;
   object-position: top;
+}
+
+.card-scroll {
+  min-width: 0;
+}
+
+.card .frame-card .frame-image-crop {
+  object-position: top;
+  transition: object-position 1s ease-out;
+}
+
+@media (hover: hover) {
+  .card:hover .frame-card .frame-image-crop {
+    object-position: bottom;
+    transition: object-position 8s linear;
+  }
+}
+
+.card:focus-visible .frame-card .frame-image-crop {
+  object-position: bottom;
+  transition: object-position 8s linear;
+}
+
+@media (hover: none) {
+  .card-scroll.is-scrolling .card .frame-card .frame-image-crop {
+    object-position: bottom;
+    transition: object-position 8s linear;
+  }
 }
 
 .frame-image-contain {
@@ -434,8 +440,15 @@ a {
     scroll-behavior: auto;
   }
 
-  .hero-video,
-  .hero-pause {
+  .hero-video {
     display: none;
+  }
+
+  .card .frame-card .frame-image-crop,
+  .card:hover .frame-card .frame-image-crop,
+  .card:focus-visible .frame-card .frame-image-crop,
+  .card-scroll.is-scrolling .card .frame-card .frame-image-crop {
+    object-position: top;
+    transition: none;
   }
 }

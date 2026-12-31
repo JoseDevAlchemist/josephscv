@@ -13,7 +13,7 @@ export function ContributionCard({ contribution }: { contribution: Contribution 
       <MediaFrame
         file={contribution.image}
         alt={contribution.imageAlt}
-        variant="contain"
+        variant="card"
       />
       <div className="card-body">
         <h3>{contribution.name}</h3>

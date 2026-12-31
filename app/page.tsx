@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CardScroll } from "@/components/CardScroll";
 import { ContactSection } from "@/components/ContactSection";
 import { ContributionCard } from "@/components/ContributionCard";
 import { Footer } from "@/components/Footer";
@@ -31,10 +32,14 @@ export default function Home() {
           <div className="container">
             <h2>Work</h2>
             <div className="work-grid">
-              <ProjectCard project={first} featured />
+              <CardScroll>
+                <ProjectCard project={first} featured />
+              </CardScroll>
               <div className="card-grid">
                 {rest.map((project) => (
-                  <ProjectCard key={project.slug} project={project} />
+                  <CardScroll key={project.slug}>
+                    <ProjectCard project={project} />
+                  </CardScroll>
                 ))}
               </div>
             </div>
@@ -46,7 +51,9 @@ export default function Home() {
             <h2>Projects I&apos;ve contributed to</h2>
             <div className="card-grid">
               {contributions.map((contribution) => (
-                <ContributionCard key={contribution.url} contribution={contribution} />
+                <CardScroll key={contribution.url}>
+                  <ContributionCard contribution={contribution} />
+                </CardScroll>
               ))}
             </div>
           </div>

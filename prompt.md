@@ -61,7 +61,7 @@ Sections in this order.
 
 ### 2. Hero
 
-`hero-keyboard.mp4` fills the background: muted, looping, `playsinline`, with `hero-poster.jpg` showing first and `--color-video-overlay` on top. Add a small pause button with an accessible label. With reduced motion, show the poster only. If the video or poster is missing, show the plain background colour.
+`hero-keyboard.mp4` fills the background: muted, looping, `playsinline`, with `hero-poster.jpg` showing first and `--color-video-overlay` on top. No pause button on the hero video. With reduced motion, show the poster only. If the video or poster is missing, show the plain background colour.
 
 > **Joseph Karuga**
 >

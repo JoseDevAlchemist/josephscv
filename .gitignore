@@ -40,7 +40,3 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-stockfiles/hero-keyboard.mp4
-stockfiles/hero-poster.jpg
-public/media/hero-keyboard.mp4
-public/media/hero-poster.jpg
